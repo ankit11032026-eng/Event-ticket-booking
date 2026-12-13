@@ -1,6 +1,8 @@
 import { inp, COLORS } from '../ui';
 // [query key, input type, placeholder, accessible label]
-const FIELDS = [['name', 'text', '🔍 Search by name', 'Search by name'], ['maxPrice', 'number', 'Max price ₹', 'Max price']];
+const FIELDS = [['name', 'text', '🔍 Search by name', 'Search by name'], ['venue', 'text', '📍 Venue', 'Venue'],
+  ['minPrice', 'number', 'Min price ₹', 'Min price'], ['maxPrice', 'number', 'Max price ₹', 'Max price'],
+  ['from', 'date', 'From', 'From date'], ['to', 'date', 'To', 'To date']];
 
 /** Controlled search/filter bar. */
 export default function Filters({ value, onChange }) {
