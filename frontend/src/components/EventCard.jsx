@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { btn, inp, fmt, COLORS } from '../ui';
 
 /** One event tile: details, ticket quantity + Book, and admin controls. */
-export default function EventCard({ ev, isAdmin, onBook, onAddSeats, onEditPrice, onDelete }) {
+export default function EventCard({ ev, isAdmin, onBook, onAddSeats, onEdit, onDelete }) {
   const [n, setN] = useState(1);
   const over = new Date(ev.starts_at) <= new Date(), sold = ev.seats === 0;
   return (
@@ -18,7 +18,7 @@ export default function EventCard({ ev, isAdmin, onBook, onAddSeats, onEditPrice
       </div>
       {isAdmin && <div className="flex gap-3 text-sm border-t pt-2">
         <button className="text-indigo-600" onClick={onAddSeats}>+ Seats</button>
-        <button className="text-amber-600" onClick={onEditPrice}>Edit price</button>
+        <button className="text-amber-600" onClick={() => onEdit(ev)}>Edit</button>
         <button className="text-red-600" onClick={onDelete}>Delete</button></div>}
     </div>);
 }
