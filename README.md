@@ -45,18 +45,19 @@ Git history shows Red → Green → Refactor (`git log --oneline`): e.g. validat
 ![Admin dashboard](docs/05-admin-dashboard.png)
 
 ## My AI Usage
-<!-- EDIT: make this your own words; interviewers will ask about it. -->
 
-**Tool used:** Claude (Anthropic), through the claude.ai chat. No other AI tools.
+**Tool used:** Claude (Anthropic), through the claude.ai chat interface. I did not use any other AI tool.
 
 **How I used it**
-- I gave Claude the kata brief. It proposed the stack (Node/Express, SQLite, JWT, React + Tailwind) and generated the project.
-- *Backend:* Claude wrote the API tests from the business rules first (red), then the services and routes (green). Later it added validator unit tests, a validators module and a refactor of the services, in that order.
-- *Frontend:* Claude generated the React components, and later, at my request, added venue / price-range / date-range filters, a full edit-event modal, and component tests (Vitest + React Testing Library).
-- *Debugging/setup:* I pasted my terminal errors (missing `npm install`, admin account setup, running backend and frontend together) and Claude explained the fixes.
-- *My part:* I ran both apps locally, tested the user and admin flows by hand, took the screenshots, and wrote this documentation.
+- I gave Claude the kata brief. It proposed the stack (Node.js/Express, SQLite, JWT, React + Tailwind) and generated the initial project: backend API, database schema, tests and frontend.
+- **Backend (TDD):** Claude wrote the API tests from the business rules first (red), then the services and routes to make them pass (green). Later it added validator unit tests, a validators module and a refactor of the services, in that order.
+- **Frontend:** Claude generated the React components. At my request it later added venue / price-range / date-range filters, a full edit-event modal and component tests (Vitest + React Testing Library).
+- **Debugging and setup:** I pasted my terminal errors and screenshots into the chat (missing `npm install`, running backend and frontend together, creating the admin account, Git/GitHub steps) and Claude explained the fixes. It also helped me clean up the repository (ignoring the Vite cache, setting the commit author).
+- **My part:** I ran both the backend and frontend locally, tested the user and admin flows by hand (register, login, add/edit events, book, cancel), took the screenshots, and set up and pushed the repository.
 
-**Commit history:** every AI-assisted commit has a `Co-authored-by: Claude` trailer. The early commits (scaffold, API, UI) were made as large steps; the later ones (validators, frontend components, filters, edit form) follow smaller red → green → refactor steps. All were produced in AI-assisted working sessions.
+**Commit history:** every AI-assisted commit has a `Co-authored-by: Claude` trailer. The first commits (scaffold, API, UI) were made as large steps, while the later ones (validators, frontend components, filters, edit form) follow smaller red → green → refactor steps. All of them were produced in AI-assisted working sessions.
 
 **Reflection**
-AI let me get a complete, tested full-stack app much faster than I could have alone, and it kept the work structured around tests and the business rules. It still needed checking: problems such as missing dependencies, how the admin role is assigned (by email at registration) and small UI details only showed up when I actually ran the app. I learned to treat AI output as a draft that I must run, test and understand (JWT/role checks, the atomic `UPDATE ... WHERE seats >= ?` that prevents overselling, and what red-green-refactor means) rather than something to trust blindly.
+AI helped me get a complete, tested full-stack application much faster than I could have alone, and it kept the work organised around the business rules and tests. It still needed checking: problems such as missing dependencies, how the admin role is assigned (by registering with a specific email) and small UI details only showed up when I actually ran the app. I learned to treat AI output as a draft that has to be run, tested and understood, especially the JWT/role checks, the atomic `UPDATE ... WHERE seats >= ?` that prevents overselling, and what red-green-refactor means, rather than something to trust blindly.
+
+The full conversation is in `prompts/claude-chat.md` (public share link), unedited.
