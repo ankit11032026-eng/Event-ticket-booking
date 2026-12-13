@@ -29,11 +29,34 @@ Full results: `TEST_REPORT.txt`.
 Git history shows Red → Green → Refactor (`git log --oneline`): e.g. validator tests (red) → validators module (green) → services refactor; frontend component tests (red) → filters / edit form (green).
 
 ## Screenshots
-_TODO: add screenshots of login, events dashboard, My Bookings, admin form (put in `docs/`)._
+
+**Login / Register**
+
+![Login](docs/01-login.png)
+![Register](docs/02-register.png)
+
+**User – events dashboard with search/filters, and My Bookings (with Cancel)**
+
+![User dashboard](docs/03-user-dashboard.png)
+![My bookings](docs/04-my-bookings.png)
+
+**Admin – dashboard with Edit / + Seats / Delete controls and Add event form**
+
+![Admin dashboard](docs/05-admin-dashboard.png)
 
 ## My AI Usage
-**Tools:** Claude (Anthropic).
-**How I used it:** _TODO – write in your own words._ e.g. generated project scaffold, drafted tests from the business rules, implemented service layer and React UI; I reviewed the code, ran the tests and the app.
-**Reflection:** _TODO – your honest reflection on how AI changed your workflow, what you verified/changed yourself, what you learned._
+<!-- EDIT: make this your own words; interviewers will ask about it. -->
 
-Full chat history is in `prompts/` (unedited).
+**Tool used:** Claude (Anthropic), through the claude.ai chat. No other AI tools.
+
+**How I used it**
+- I gave Claude the kata brief. It proposed the stack (Node/Express, SQLite, JWT, React + Tailwind) and generated the project.
+- *Backend:* Claude wrote the API tests from the business rules first (red), then the services and routes (green). Later it added validator unit tests, a validators module and a refactor of the services, in that order.
+- *Frontend:* Claude generated the React components, and later, at my request, added venue / price-range / date-range filters, a full edit-event modal, and component tests (Vitest + React Testing Library).
+- *Debugging/setup:* I pasted my terminal errors (missing `npm install`, admin account setup, running backend and frontend together) and Claude explained the fixes.
+- *My part:* I ran both apps locally, tested the user and admin flows by hand, took the screenshots, and wrote this documentation.
+
+**Commit history:** every AI-assisted commit has a `Co-authored-by: Claude` trailer. The early commits (scaffold, API, UI) were made as large steps; the later ones (validators, frontend components, filters, edit form) follow smaller red → green → refactor steps. All were produced in AI-assisted working sessions.
+
+**Reflection**
+AI let me get a complete, tested full-stack app much faster than I could have alone, and it kept the work structured around tests and the business rules. It still needed checking: problems such as missing dependencies, how the admin role is assigned (by email at registration) and small UI details only showed up when I actually ran the app. I learned to treat AI output as a draft that I must run, test and understand (JWT/role checks, the atomic `UPDATE ... WHERE seats >= ?` that prevents overselling, and what red-green-refactor means) rather than something to trust blindly.
