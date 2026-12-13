@@ -7,7 +7,8 @@ Full-stack ticket booking app: **Node.js/Express + SQLite (file DB) + JWT** back
 - Events CRUD (admin), upcoming list, search by name/venue/category/date/price
 - Book N tickets (atomic seat update → no overselling), total = price × tickets
 - Cancel own booking before event starts (seats returned, no double-cancel)
-- Admin: add/edit/delete events, add seats
+- Search by name, venue, category, date range and price range
+- Admin: add, fully edit (modal form), delete events, add seats
 - Business rules: unique event code, whole-number ticket count ≤ seats, no booking past events
 
 ## Run locally
@@ -20,8 +21,12 @@ cd frontend && npm install && npm run dev
 Admin account: register with the email `admin@example.com` (override via `ADMIN_EMAIL` env). Optional env: `JWT_SECRET`, `DB_FILE`, `PORT`.
 
 ## Tests
-`cd backend && npm test` → 20 tests, all passing (see `TEST_REPORT.txt`).
-Git history follows Red → Green: tests were committed first, implementation after.
+```bash
+cd backend && npm test     # Jest + Supertest (API, business rules, validators) with coverage
+cd frontend && npm test    # Vitest + React Testing Library (filters, event card, event/edit form, bookings)
+```
+Full results: `TEST_REPORT.txt`.
+Git history shows Red → Green → Refactor (`git log --oneline`): e.g. validator tests (red) → validators module (green) → services refactor; frontend component tests (red) → filters / edit form (green).
 
 ## Screenshots
 _TODO: add screenshots of login, events dashboard, My Bookings, admin form (put in `docs/`)._
