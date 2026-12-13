@@ -1,14 +1,5 @@
-/** Error carrying an HTTP status so the web layer stays thin. */
-class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
-const bad = m => new HttpError(400, m);
-
-function validateEvent(e) {
-  for (const k of ['code', 'name', 'venue', 'category', 'starts_at'])
-    if (!e[k] || typeof e[k] !== 'string') throw bad(`${k} is required`);
-  if (Number.isNaN(Date.parse(e.starts_at))) throw bad('starts_at must be a valid date');
-  if (typeof e.price !== 'number' || e.price < 0) throw bad('price must be a number >= 0');
-  if (!Number.isInteger(e.seats) || e.seats < 0) throw bad('seats must be a whole number >= 0');
-}
+const { HttpError, bad } = require('./errors');
+const { validateEvent, requireWholeNumber } = require('./validators');
 
 /** Business logic. `now` is injectable so time rules stay testable. */
 function makeServices(db, now = () => new Date()) {
@@ -47,7 +38,7 @@ function makeServices(db, now = () => new Date()) {
       return db.prepare(`SELECT * FROM events WHERE ${where.join(' AND ')} ORDER BY starts_at`).all(...args);
     },
     addSeats(id, n) {
-      if (!Number.isInteger(n) || n < 1) throw bad('seats must be a whole number of at least 1');
+      requireWholeNumber(n, 'seats');
       existing(id); db.prepare('UPDATE events SET seats=seats+? WHERE id=?').run(n, id); return byId(id);
     },
   };
@@ -56,7 +47,7 @@ function makeServices(db, now = () => new Date()) {
     /** Atomic: the conditional UPDATE guarantees seats never go negative. */
     book: db.transaction((userId, eventId, tickets) => {
       const ev = existing(eventId);
-      if (!Number.isInteger(tickets) || tickets < 1) throw bad('tickets must be a whole number of at least 1');
+      requireWholeNumber(tickets, 'tickets');
       if (started(ev)) throw bad('This event has already started');
       const r = db.prepare('UPDATE events SET seats=seats-? WHERE id=? AND seats>=?').run(tickets, eventId, tickets);
       if (!r.changes) throw bad('Not enough seats available');
